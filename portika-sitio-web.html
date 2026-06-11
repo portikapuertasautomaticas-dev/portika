@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portika · Puertas Automáticas — Medellín y Antioquia</title>
+<meta name="description" content="Instalamos puertas automáticas para casas, conjuntos y empresas en Medellín y Antioquia. Instalación el mismo día. Garantía 2 años.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+  :root {
+    --navy: #0B1F3A;
+    --green: #3ECFA4;
+    --green-dark: #0F6E56;
+    --blue-mid: #8BAEC8;
+    --light-bg: #F4F6F8;
+    --white: #ffffff;
+    --border: rgba(255,255,255,0.08);
+    --text-muted: #8BAEC8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%; backdrop-filter: blur(12px);
+    background: rgba(11,31,58,0.85); border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo { font-size: 1.4rem; font-weight: 500; color: var(--white); text-decoration: none; letter-spacing: 1px; }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--blue-mid); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta { background: var(--green); color: var(--navy); font-size: 0.82rem; font-weight: 600; padding: 0.55rem 1.2rem; border-radius: 6px; text-decoration: none; letter-spacing: 0.04em; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 8rem 5% 5rem; position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(62,207,164,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 10% 80%, rgba(62,207,164,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+    background-image: linear-gradient(var(--green) 1px, transparent 1px), linear-gradient(90deg, var(--green) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 620px; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(62,207,164,0.1); border: 1px solid rgba(62,207,164,0.25); border-radius: 20px; padding: 5px 14px; font-size: 0.75rem; color: var(--green); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 500; line-height: 1.15; margin-bottom: 1.5rem; letter-spacing: -0.5px; }
+  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero p { font-size: 1.05rem; color: var(--blue-mid); line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--green); color: var(--navy); font-size: 0.9rem; font-weight: 600; padding: 0.9rem 2rem; border-radius: 8px; text-decoration: none; letter-spacing: 0.03em; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { background: #5ddbb5; transform: translateY(-2px); }
+  .btn-secondary { border: 1.5px solid rgba(139,174,200,0.4); color: var(--blue-mid); font-size: 0.9rem; font-weight: 500; padding: 0.9rem 2rem; border-radius: 8px; text-decoration: none; transition: all 0.2s; }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+  .hero-stats { position: absolute; right: 5%; bottom: 10%; z-index: 1; display: flex; flex-direction: column; gap: 1.2rem; }
+  .stat { text-align: right; }
+  .stat-num { font-size: 2.2rem; font-weight: 600; color: var(--white); line-height: 1; }
+  .stat-num span { color: var(--green); }
+  .stat-label { font-size: 0.72rem; color: var(--blue-mid); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 3px; }
+  .hero-door {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    z-index: 1; opacity: 0.07;
+  }
+  .hero-door svg { width: 340px; height: 420px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5%; }
+  .section-tag { font-size: 0.72rem; font-weight: 500; color: var(--green); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.8rem; }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 500; line-height: 1.25; margin-bottom: 1rem; }
+  .section-sub { font-size: 1rem; color: var(--blue-mid); font-weight: 300; line-height: 1.7; max-width: 540px; }
+
+  /* ── SERVICIOS ── */
+  .servicios { background: var(--navy); }
+  .servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+  .servicio-card {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem; transition: all 0.3s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .servicio-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--green); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .servicio-card:hover { background: rgba(62,207,164,0.05); border-color: rgba(62,207,164,0.25); transform: translateY(-4px); }
+  .servicio-card:hover::before { transform: scaleX(1); }
+  .servicio-icon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+  .servicio-card h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.6rem; }
+  .servicio-card p { font-size: 0.88rem; color: var(--blue-mid); line-height: 1.65; }
+  .servicio-tag { display: inline-block; margin-top: 1rem; font-size: 0.72rem; color: var(--green); letter-spacing: 0.06em; }
+
+  /* ── POR QUÉ NOSOTROS ── */
+  .porque { background: rgba(255,255,255,0.015); }
+  .porque-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .porque-visual { position: relative; }
+  .porque-card-main {
+    background: var(--navy); border: 1px solid var(--border); border-radius: 16px;
+    padding: 2.5rem; position: relative; overflow: hidden;
+  }
+  .porque-card-main::after {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 140px; height: 140px; background: var(--green); border-radius: 50%; opacity: 0.06;
+  }
+  .porque-big-num { font-size: 5rem; font-weight: 600; color: var(--green); line-height: 1; }
+  .porque-big-label { font-size: 0.85rem; color: var(--blue-mid); margin-top: 0.3rem; }
+  .porque-cards-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .mini-card { background: rgba(62,207,164,0.06); border: 1px solid rgba(62,207,164,0.15); border-radius: 10px; padding: 1.2rem; }
+  .mini-num { font-size: 1.6rem; font-weight: 600; color: var(--green); }
+  .mini-label { font-size: 0.75rem; color: var(--blue-mid); margin-top: 2px; }
+  .razones { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2.5rem; }
+  .razon { display: flex; gap: 1rem; align-items: flex-start; }
+  .razon-icon { width: 40px; height: 40px; background: rgba(62,207,164,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .razon h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+  .razon p { font-size: 0.84rem; color: var(--blue-mid); line-height: 1.55; }
+
+  /* ── PROCESO ── */
+  .proceso { background: var(--navy); }
+  .proceso-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin-top: 4rem; position: relative; }
+  .proceso-steps::before {
+    content: ''; position: absolute; top: 28px; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent); opacity: 0.3;
+  }
+  .step { text-align: center; padding: 0 1.5rem; position: relative; }
+  .step-num { width: 56px; height: 56px; background: rgba(62,207,164,0.1); border: 2px solid var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 600; color: var(--green); margin: 0 auto 1.5rem; position: relative; z-index: 1; background: var(--navy); }
+  .step h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.82rem; color: var(--blue-mid); line-height: 1.55; }
+
+  /* ── GALERÍA ── */
+  .galeria { background: rgba(255,255,255,0.015); }
+  .galeria-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 200px); gap: 1rem; margin-top: 3rem; }
+  .galeria-item { border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; }
+  .galeria-item:first-child { grid-row: 1 / 3; }
+  .galeria-img { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3rem; transition: transform 0.3s; }
+  .galeria-item:hover .galeria-img { transform: scale(1.05); }
+  .galeria-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 1.2rem; }
+  .galeria-item:hover .galeria-overlay { opacity: 1; }
+  .galeria-text { font-size: 0.82rem; color: var(--white); font-weight: 500; }
+  .g1 { background: linear-gradient(135deg, #0d2640, #1a3a5c); }
+  .g2 { background: linear-gradient(135deg, #0a2030, #143248); }
+  .g3 { background: linear-gradient(135deg, #0f2a40, #1c3a54); }
+  .g4 { background: linear-gradient(135deg, #091e32, #122840); }
+  .g5 { background: linear-gradient(135deg, #0c2438, #163650); }
+
+  /* ── TESTIMONIOS ── */
+  .testimonios { background: var(--navy); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; }
+  .testi-stars { color: var(--green); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 3px; }
+  .testi-text { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar { width: 36px; height: 36px; background: rgba(62,207,164,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; color: var(--green); }
+  .testi-name { font-size: 0.85rem; font-weight: 500; }
+  .testi-loc { font-size: 0.75rem; color: var(--blue-mid); }
+
+  /* ── COTIZACIÓN ── */
+  .cotizacion { background: rgba(62,207,164,0.04); border-top: 1px solid rgba(62,207,164,0.1); border-bottom: 1px solid rgba(62,207,164,0.1); }
+  .cotizacion-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .form-full { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.78rem; font-weight: 500; color: var(--blue-mid); letter-spacing: 0.06em; text-transform: uppercase; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.75rem 1rem; color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
+  .form-group select option { background: var(--navy); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { margin-top: 1.5rem; width: 100%; background: var(--green); color: var(--navy); border: none; border-radius: 8px; padding: 1rem; font-size: 0.95rem; font-weight: 600; font-family: 'Montserrat', sans-serif; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; }
+  .form-submit:hover { background: #5ddbb5; transform: translateY(-2px); }
+  .coti-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .coti-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .coti-icon { width: 44px; height: 44px; background: rgba(62,207,164,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .coti-item h4 { font-size: 0.92rem; font-weight: 500; margin-bottom: 3px; }
+  .coti-item p { font-size: 0.82rem; color: var(--blue-mid); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer { background: #060f1e; padding: 4rem 5% 2rem; border-top: 1px solid var(--border); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; color: var(--blue-mid); line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+  .footer-col h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { font-size: 0.85rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--green); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: rgba(255,255,255,0.3); flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-size: 1.2rem; font-weight: 500; color: var(--white); }
+  .footer-logo span { color: var(--green); }
+
+  /* ── WhatsApp FLOTANTE ── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4); cursor: pointer;
+    text-decoration: none; transition: all 0.3s; animation: float 3s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+  .wa-tooltip { position: absolute; right: 70px; background: var(--navy); color: var(--white); font-size: 0.78rem; padding: 6px 12px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; font-family: 'Montserrat', sans-serif; border: 1px solid var(--border); }
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { display: none; }
+    .hero-door { display: none; }
+    .porque-wrap, .cotizacion-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .galeria-item:first-child { grid-row: auto; }
+    .proceso-steps::before { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 5%; }
+    .form-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .galeria-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 5%; }
+  }
+
+  /* ── ANIMACIONES SCROLL ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#inicio" class="nav-logo">Porti<span>ka</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#galeria">Proyectos</a></li>
+    <li><a href="#testimonios">Clientes</a></li>
+    <li><a href="#cotizacion">Cotizar</a></li>
+  </ul>
+  <a href="https://wa.me/573183103281?text=Hola%20Portika%2C%20quiero%20cotizar%20una%20puerta%20automática" class="nav-cta" target="_blank">Cotizar gratis →</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Puerta decorativa fondo -->
+  <div class="hero-door">
+    <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="130" height="240" rx="8" fill="none" stroke="#3ECFA4" stroke-width="3"/>
+      <rect x="22" y="22" width="106" height="216" rx="5" fill="#3ECFA4"/>
+      <circle cx="120" cy="130" r="8" fill="#0B1F3A"/>
+      <path d="M148 40 Q175 40 175 130 Q175 220 148 220" fill="none" stroke="#3ECFA4" stroke-width="4" stroke-linecap="round"/>
+      <path d="M162 20 Q195 20 195 130 Q195 240 162 240" fill="none" stroke="#3ECFA4" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-dot"></div>
+      Medellín y Antioquia
+    </div>
+    <h1>Abrimos el paso,<br><em>tú tomas el control.</em></h1>
+    <p>Instalamos puertas automáticas para casas, conjuntos y empresas. Tecnología de punta, instalación el mismo día y 2 años de garantía incluida.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/573183103281?text=Hola%20Portika%2C%20quiero%20cotizar" class="btn-primary" target="_blank">
+        📲 Cotizar por WhatsApp
+      </a>
+      <a href="#servicios" class="btn-secondary">Ver servicios</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">200<span>+</span></div>
+      <div class="stat-label">Instalaciones</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2<span> años</span></div>
+      <div class="stat-label">Garantía</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span>Mismo</span></div>
+      <div class="stat-label">día de instalación</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="fade-up">
+    <div class="section-tag">Lo que hacemos</div>
+    <h2 class="section-title">Soluciones para cada<br>tipo de acceso</h2>
+    <p class="section-sub">Desde la puerta de tu casa hasta el sistema de acceso de una empresa, tenemos la solución correcta.</p>
+  </div>
+  <div class="servicios-grid fade-up">
+    <div class="servicio-card">
+      <div class="servicio-icon">🏠</div>
+      <h3>Residencial</h3>
+      <p>Puertas corredizas y abatibles para casas, apartamentos y conjuntos cerrados. Control remoto y sensor de seguridad incluido.</p>
+      <div class="servicio-tag">↗ Cotizar</div>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🏢</div>
+      <h3>Comercial</h3>
+      <p>Sistemas de acceso para oficinas, centros comerciales y bodegas. Alta frecuencia de uso con motores de larga duración.</p>
+      <div class="servicio-tag">↗ Cotizar</div>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🏭</div>
+      <h3>Industrial</h3>
+      <p>Puertas de alta resistencia para bodegas y plantas de producción. Apertura rápida para operaciones de carga y descarga.</p>
+      <div class="servicio-tag">↗ Cotizar</div>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🔧</div>
+      <h3>Mantenimiento</h3>
+      <p>Revisión, reparación y calibración de motores de cualquier marca. Atendemos emergencias el mismo día.</p>
+      <div class="servicio-tag">↗ Agendar</div>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🚗</div>
+      <h3>Vehicular</h3>
+      <p>Barreras y brazos automáticos para parqueaderos, conjuntos y empresas. Con control de acceso y cámara opcional.</p>
+      <div class="servicio-tag">↗ Cotizar</div>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-icon">🚶</div>
+      <h3>Peatonal</h3>
+      <p>Torniquetes y acceso peatonal con tarjeta, huella o control remoto. Ideal para empresas con flujo de personal.</p>
+      <div class="servicio-tag">↗ Cotizar</div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ NOSOTROS -->
+<section class="porque" id="porque">
+  <div class="porque-wrap">
+    <div class="fade-up">
+      <div class="section-tag">Por qué Portika</div>
+      <h2 class="section-title">Instalación profesional,<br>garantía real.</h2>
+      <div class="razones">
+        <div class="razon">
+          <div class="razon-icon">⚡</div>
+          <div>
+            <h4>Instalación el mismo día</h4>
+            <p>Agendas hoy, instalamos hoy. Nuestro equipo técnico responde en menos de 4 horas en Medellín y el área metropolitana.</p>
+          </div>
+        </div>
+        <div class="razon">
+          <div class="razon-icon">✅</div>
+          <div>
+            <h4>Garantía de 2 años</h4>
+            <p>Motor, mecanismo y mano de obra. Si algo falla dentro de la garantía, lo resolvemos sin costo adicional.</p>
+          </div>
+        </div>
+        <div class="razon">
+          <div class="razon-icon">🔩</div>
+          <div>
+            <h4>Repuestos originales</h4>
+            <p>Trabajamos solo con marcas certificadas. Garantizamos que los repuestos estarán disponibles por mínimo 10 años.</p>
+          </div>
+        </div>
+        <div class="razon">
+          <div class="razon-icon">📞</div>
+          <div>
+            <h4>Soporte técnico 24/7</h4>
+            <p>Línea de atención disponible todos los días. Si tu puerta falla un domingo a las 11pm, te atendemos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="porque-visual fade-up">
+      <div class="porque-card-main">
+        <div class="porque-big-num">200+</div>
+        <div class="porque-big-label">Instalaciones en Antioquia</div>
+        <div class="porque-cards-mini">
+          <div class="mini-card">
+            <div class="mini-num">98%</div>
+            <div class="mini-label">Clientes satisfechos</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-num">&lt; 4h</div>
+            <div class="mini-label">Tiempo de respuesta</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-num">2</div>
+            <div class="mini-label">Años de garantía</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-num">0</div>
+            <div class="mini-label">Cobros ocultos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto;">
+    <div class="section-tag">Cómo funciona</div>
+    <h2 class="section-title">De la llamada a la puerta abierta</h2>
+    <p class="section-sub" style="margin:0 auto;">Proceso claro, sin sorpresas. Sabes exactamente qué pasa en cada paso.</p>
+  </div>
+  <div class="proceso-steps fade-up">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Cotización gratis</h4>
+      <p>Escríbenos por WhatsApp. En 30 minutos tienes el presupuesto exacto sin visita previa.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Visita técnica</h4>
+      <p>Un técnico va a tu espacio a medir y confirmar el sistema ideal para tu entrada.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Instalación</h4>
+      <p>Instalamos en el día acordado. Tiempo promedio: 4 a 6 horas dependiendo del sistema.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Prueba y entrega</h4>
+      <p>Te mostramos cómo funciona todo, te entregamos los controles y activos la garantía.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" id="galeria">
+  <div class="fade-up">
+    <div class="section-tag">Proyectos realizados</div>
+    <h2 class="section-title">Trabajo que habla<br>por sí solo</h2>
+  </div>
+  <div class="galeria-grid fade-up">
+    <div class="galeria-item">
+      <div class="galeria-img g1">🚪</div>
+      <div class="galeria-overlay"><div class="galeria-text">Conjunto residencial El Retiro · Envigado</div></div>
+    </div>
+    <div class="galeria-item">
+      <div class="galeria-img g2" style="height:200px;">🏢</div>
+      <div class="galeria-overlay"><div class="galeria-text">Bodega industrial · Itagüí</div></div>
+    </div>
+    <div class="galeria-item">
+      <div class="galeria-img g3" style="height:200px;">🏠</div>
+      <div class="galeria-overlay"><div class="galeria-text">Casa unifamiliar · El Poblado</div></div>
+    </div>
+    <div class="galeria-item">
+      <div class="galeria-img g4" style="height:200px;">🚗</div>
+      <div class="galeria-overlay"><div class="galeria-text">Parqueadero comercial · Laureles</div></div>
+    </div>
+    <div class="galeria-item">
+      <div class="galeria-img g5" style="height:200px;">🔧</div>
+      <div class="galeria-overlay"><div class="galeria-text">Mantenimiento preventivo · Bello</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="testimonios">
+  <div class="fade-up" style="text-align:center; max-width:560px; margin:0 auto;">
+    <div class="section-tag">Lo que dicen</div>
+    <h2 class="section-title">Clientes que ya abrieron la puerta</h2>
+  </div>
+  <div class="testi-grid fade-up">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"En 6 horas quedó instalada la puerta del conjunto. El técnico fue muy profesional y nos explicó todo. Increíble servicio."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SC</div>
+        <div><div class="testi-name">Steban C.</div><div class="testi-loc">Conjunto Laureles · Medellín</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Llevaba meses buscando alguien confiable. Portika llegó el mismo día, instalaron y todo perfecto. Ya les recomendé a 3 vecinos."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">LG</div>
+        <div><div class="testi-name">Laura G.</div><div class="testi-loc">Casa El Poblado · Medellín</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Para la bodega necesitábamos algo resistente y rápido. El sistema que instalaron Portika lleva 8 meses funcionando perfecto."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JR</div>
+        <div><div class="testi-name">Javier R.</div><div class="testi-loc">Bodega industrial · Itagüí</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COTIZACIÓN -->
+<section class="cotizacion" id="cotizacion">
+  <div class="cotizacion-wrap">
+    <div class="fade-up">
+      <div class="section-tag">Cotización gratis</div>
+      <h2 class="section-title">¿Cuánto cuesta<br>tu puerta automática?</h2>
+      <p class="section-sub">Cuéntanos sobre tu espacio y te enviamos el presupuesto en menos de 30 minutos.</p>
+      <div class="coti-info">
+        <div class="coti-item">
+          <div class="coti-icon">📲</div>
+          <div><h4>WhatsApp directo</h4><p>+57 318 310 3281 — respondemos en minutos</p></div>
+        </div>
+        <div class="coti-item">
+          <div class="coti-icon">📍</div>
+          <div><h4>Cobertura</h4><p>Medellín, Envigado, Sabaneta, Itagüí, Bello y toda Antioquia</p></div>
+        </div>
+        <div class="coti-item">
+          <div class="coti-icon">⏰</div>
+          <div><h4>Horario de atención</h4><p>Lun–Vie 7am–6pm · Sáb 8am–2pm · Emergencias 24/7</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>Teléfono / WhatsApp</label>
+          <input type="tel" placeholder="+57 318 310 3281">
+        </div>
+        <div class="form-group form-full">
+          <label>Tipo de propiedad</label>
+          <select>
+            <option value="">Selecciona...</option>
+            <option>Casa o apartamento</option>
+            <option>Conjunto residencial</option>
+            <option>Empresa u oficina</option>
+            <option>Bodega o industria</option>
+            <option>Parqueadero</option>
+          </select>
+        </div>
+        <div class="form-group form-full">
+          <label>¿Qué necesitas?</label>
+          <select>
+            <option value="">Selecciona...</option>
+            <option>Puerta corrediza</option>
+            <option>Puerta abatible</option>
+            <option>Barrera vehicular</option>
+            <option>Acceso peatonal</option>
+            <option>Mantenimiento / reparación</option>
+          </select>
+        </div>
+        <div class="form-group form-full">
+          <label>Mensaje (opcional)</label>
+          <textarea placeholder="Cuéntanos más sobre tu espacio..."></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="enviarCotizacion()">Solicitar cotización gratis →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Porti<span>ka</span></div>
+      <p>Instalamos puertas automáticas para casas, conjuntos y empresas en Medellín y Antioquia. Instalación el mismo día · Garantía 2 años.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#">Residencial</a></li>
+        <li><a href="#">Comercial</a></li>
+        <li><a href="#">Industrial</a></li>
+        <li><a href="#">Mantenimiento</a></li>
+        <li><a href="#">Vehicular</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Proyectos</a></li>
+        <li><a href="#">Garantía</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/573183103281" target="_blank">📲 WhatsApp</a></li>
+        <li><a href="#">📍 Medellín, Antioquia</a></li>
+        <li><a href="https://instagram.com/port_ika" target="_blank">📸 @port_ika</a></li>
+        <li><a href="#">⏰ Lun–Sáb 7am–6pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Portika · Puertas Automáticas. Todos los derechos reservados.</span>
+    <span>"Abrimos el paso, tú tomas el control."</span>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a class="wa-float" href="https://wa.me/573183103281?text=Hola%20Portika%2C%20quiero%20cotizar%20una%20puerta%20automática" target="_blank">
+  <div class="wa-tooltip">Cotizar por WhatsApp</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.background =
+    window.scrollY > 50 ? 'rgba(11,31,58,0.98)' : 'rgba(11,31,58,0.85)';
+});
+
+// Form
+function enviarCotizacion() {
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = '✅ ¡Solicitud enviada! Te contactamos pronto.';
+  btn.style.background = '#0F6E56';
+  setTimeout(() => {
+    btn.textContent = 'Solicitar cotización gratis →';
+    btn.style.background = '';
+  }, 4000);
+}
+
+// Hamburger
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'absolute';
+  links.style.top = '70px';
+  links.style.left = '0';
+  links.style.right = '0';
+  links.style.background = 'rgba(11,31,58,0.98)';
+  links.style.padding = '1.5rem 5%';
+  links.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+}
+</script>
+</body>
+</html>
